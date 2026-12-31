@@ -18,6 +18,16 @@ See the [live demo deployment guide](docs/deployment.md) to host the app and add
 
 The archived ECG evaluator scored full batches and included padding as background. Scoring all 1,812 windows on their native 1,500-sample inputs yielded **75.96% mean IoU**. About 99% of the stored test windows came from QTDB. The PCG evaluator used a murmur probability threshold of 0.51. The demos choose the class with the higher score. [ECG evaluator](research/ecg/wave_segmentation/test_eva.py) · [PCG evaluator](research/pcg/murmur_classification/cnn_v2/test_evaluation.py)
 
+### Evaluation figures
+
+![ECG confusion matrix with percentages normalized by reference class. The largest off-diagonal error is T-wave samples predicted as background.](docs/assets/ecg-confusion-matrix.png)
+
+*ECG segmentation on the 1,792 padded test windows. The matrix shows that 12.15% of reference T-wave samples were predicted as background.*
+
+![ROC and precision–recall curves for PCG CNN v2, with dashed reference baselines.](docs/assets/pcg-roc-pr.png)
+
+*PCG CNN v2 on 655 held-out recordings. The ROC and precision–recall curves show how performance changes across thresholds. The dashed line in the precision–recall panel marks the 39.4% murmur prevalence in this test set.*
+
 ## Datasets
 
 | Task | Sources and labels | Training / validation / test |
