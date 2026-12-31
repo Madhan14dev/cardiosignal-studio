@@ -1,104 +1,95 @@
 import { Link } from "react-router-dom";
+import Icon from "../components/Icon";
+import SignalPreview from "../components/SignalPreview";
+
+const demos = [
+    {
+        kind: "ecg",
+        icon: "pulse",
+        title: "ECG wave segmentation",
+        description: "See where the P wave, QRS complex, and T wave begin and end on an ECG trace.",
+        format: "NPY or TAR",
+        action: "Open ECG Studio",
+    },
+    {
+        kind: "pcg",
+        icon: "audio",
+        title: "Heart-sound classification",
+        description: "Listen to a recording and see how the model scores it as normal or abnormal.",
+        format: "WAV audio",
+        action: "Open PCG Studio",
+    },
+];
 
 export default function Dashboard() {
-    const pcgStats = [
-        { label: "AUROC", value: "97.84%", trend: "SOTA Class", glowClass: "blue" },
-        { label: "F1-Score", value: "90.52%", trend: "High Harmony", glowClass: "emerald" },
-        { label: "Sensitivity", value: "90.70%", trend: "Murmur Recall", glowClass: "emerald" },
-        { label: "Specificity", value: "93.70%", trend: "Normal Recall", glowClass: "blue" },
-        { label: "Precision", value: "90.35%", trend: "Reliable Positive", glowClass: "emerald" },
-        { label: "Balanced Accuracy", value: "92.20%", trend: "Robust", glowClass: "blue" },
-    ];
-
-    const ecgStats = [
-        { label: "Mean IoU", value: "81.06%", trend: "Optimal Overlay", glowClass: "blue" },
-        { label: "Mean Precision", value: "87.81%", trend: "Isolate Waves", glowClass: "emerald" },
-        { label: "Mean Recall", value: "91.09%", trend: "Catch Waves", glowClass: "emerald" },
-        { label: "Mean F1-Score", value: "89.36%", trend: "Clinical Grade", glowClass: "emerald" },
-        { label: "Boundary Error", value: "2.39%", trend: "Ultra Precise", glowClass: "rose" },
-    ];
-
     return (
-        <>
-            <header className="page-header">
-                <h1 className="page-title">
-                    CardioSignal Studio <span className="page-title-accent">Dashboard</span>
-                </h1>
-                <p className="page-subtitle">Clinical model evaluation Overview</p>
-            </header>
+        <div className="overview">
+            <section className="hero" aria-labelledby="hero-title">
+                <div className="hero-art" aria-hidden="true" />
+                <div className="hero-copy">
+                    <p className="eyebrow"><span className="status-dot" /> Applied machine learning</p>
+                    <h1 id="hero-title">Explore ECG and <span>heart sounds.</span></h1>
+                    <p className="hero-description">Segment ECG waves and classify heart sounds in an interactive research demo. Use a built-in example or bring your own signal.</p>
+                    <div className="hero-actions">
+                        <Link className="button button-mint" to="/ecg"><Icon name="pulse" size={18} /> Try ECG demo <Icon name="arrow" size={17} /></Link>
+                        <Link className="button button-ghost-light" to="/pcg"><Icon name="audio" size={18} /> Try heart sounds</Link>
+                    </div>
+                </div>
+                <figure className="hero-trace">
+                    <figcaption><span><span className="status-dot" /> ECG preview</span><span>Synthetic signal</span></figcaption>
+                    <SignalPreview dark />
+                </figure>
+            </section>
 
-            {/* PCG Model Performance Section */}
-            <h2 className="section-label" style={{ marginTop: 0 }}>PCG Model Performance (Murmur Classification)</h2>
-            <div className="stats-grid" style={{ marginBottom: 32 }}>
-                {pcgStats.map((stat, i) => (
-                    <div key={i} className="stat-card">
-                        <div className={`stat-card-glow ${stat.glowClass}`} />
-                        <p className="stat-label">{stat.label}</p>
-                        <p className="stat-value">{stat.value}</p>
-                        <span className="stat-trend">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                                <polyline points="17 6 23 6 23 12" />
-                            </svg>
-                            {stat.trend}
-                        </span>
+            <section className="overview-section" aria-labelledby="demos-title">
+                <div className="section-heading">
+                    <div>
+                        <h2 id="demos-title">Interactive demos</h2>
+                        <p>Both studios include a sample you can run right away.</p>
                     </div>
-                ))}
-            </div>
+                </div>
+                <div className="demo-grid">
+                    {demos.map(({ kind, icon, title, description, format, action }) => (
+                        <Link key={kind} to={`/${kind}`} className={`demo-card theme-${kind}`}>
+                            <div className="demo-card-header">
+                                <span className="tool-icon"><Icon name={icon} size={24} /></span>
+                                <span className="format-label">{format}</span>
+                            </div>
+                            <h3>{title}</h3>
+                            <p>{description}</p>
+                            <div className="demo-trace"><SignalPreview kind={kind} /></div>
+                            <span className="demo-link">{action} <Icon name="arrow" size={17} /></span>
+                        </Link>
+                    ))}
+                </div>
+            </section>
 
-            {/* ECG Model Performance Section */}
-            <h2 className="section-label">ECG Model Performance (Wave Segmentation)</h2>
-            <div className="stats-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", marginBottom: 32 }}>
-                {ecgStats.map((stat, i) => (
-                    <div key={i} className="stat-card">
-                        <div className={`stat-card-glow ${stat.glowClass}`} />
-                        <p className="stat-label">{stat.label}</p>
-                        <p className="stat-value">{stat.value}</p>
-                        <span className="stat-trend">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                                <polyline points="17 6 23 6 23 12" />
-                            </svg>
-                            {stat.trend}
-                        </span>
+            <section className="overview-section project-section" aria-labelledby="project-title">
+                <div className="section-heading">
+                    <div>
+                        <h2 id="project-title">Under the hood</h2>
+                        <p>Two PyTorch models served through FastAPI and explored in React.</p>
                     </div>
-                ))}
-            </div>
-
-            {/* Quick Analysis */}
-            <h2 className="section-label">Quick Analysis Tools</h2>
-            <div className="actions-grid">
-                <Link to="/pcg" className="action-card">
-                    <div className="action-card-icon pcg">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M19.5 13.572 12 21l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 7.566Z" />
-                            <path d="M4.5 12h2l2-4 3 8 2-4h2" />
-                        </svg>
-                    </div>
-                    <div className="action-card-content">
-                        <h3 className="action-card-title">PCG Classification</h3>
-                        <p className="action-card-desc">
-                            Analyze Phonocardiogram signals to detect heart murmurs and abnormal valve sounds.
-                        </p>
-                    </div>
-                    <span className="action-card-arrow">→</span>
-                </Link>
-
-                <Link to="/ecg" className="action-card">
-                    <div className="action-card-icon ecg">
-                        <svg viewBox="0 0 24 24">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-                        </svg>
-                    </div>
-                    <div className="action-card-content">
-                        <h3 className="action-card-title">ECG Segmentation</h3>
-                        <p className="action-card-desc">
-                            Advanced electrocardiogram segmentation isolating P, QRS, and T waves with precision.
-                        </p>
-                    </div>
-                    <span className="action-card-arrow">→</span>
-                </Link>
-            </div>
-        </>
+                </div>
+                <div className="project-grid">
+                    <article className="project-card">
+                        <Icon name="layers" size={23} />
+                        <h3>Model pipeline</h3>
+                        <p>The ECG model labels each sample in a waveform. The heart-sound model classifies a log-Mel spectrogram with CNN v2.</p>
+                        <ul className="stack-list" aria-label="Technology stack">
+                            <li>PyTorch</li><li>FastAPI</li><li>React</li><li>Docker</li>
+                        </ul>
+                    </article>
+                    <article className="project-card">
+                        <Icon name="check" size={23} />
+                        <h3>Held-out evaluation</h3>
+                        <dl className="evaluation">
+                            <div><dt>ECG mean IoU</dt><dd>81.06%</dd><small>1,792 padded test windows</small></div>
+                            <div><dt>PCG AUROC</dt><dd>97.84%</dd><small>655 test recordings</small></div>
+                        </dl>
+                    </article>
+                </div>
+            </section>
+        </div>
     );
 }

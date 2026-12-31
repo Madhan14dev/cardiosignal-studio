@@ -1,82 +1,49 @@
-import { Link, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import Icon from "./Icon";
 
-/* Inline SVG Icons — production-grade Lucide-style */
-const icons = {
-    dashboard: (
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="4" rx="1.5" />
-            <rect x="14" y="11" width="7" height="10" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        </svg>
-    ),
-    heartPulse: (
-        <svg viewBox="0 0 24 24">
-            <path d="M19.5 13.572 12 21l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 7.566Z" />
-            <path d="M4.5 12h2l2-4 3 8 2-4h2" />
-        </svg>
-    ),
-    activity: (
-        <svg viewBox="0 0 24 24">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-        </svg>
-    ),
-};
+const repositoryUrl = "https://github.com/Madhan14dev/cardiosignal-studio";
+const pages = [
+    { to: "/", label: "Overview", end: true },
+    { to: "/ecg", label: "ECG Studio" },
+    { to: "/pcg", label: "PCG Studio" },
+];
 
 export default function Layout({ children }) {
-    const location = useLocation();
+    const { pathname } = useLocation();
 
-    const navItems = [
-        { path: "/", label: "Dashboard", icon: "dashboard" },
-        { path: "/pcg", label: "PCG Classification", icon: "heartPulse" },
-        { path: "/ecg", label: "ECG Segmentation", icon: "activity" },
-    ];
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
 
     return (
-        <div className="app-shell">
-            {/* Sidebar */}
-            <aside className="sidebar">
-                <div className="sidebar-brand">
-                    <div className="sidebar-brand-icon">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" strokeWidth="2">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-                        </svg>
-                    </div>
-                    <div className="sidebar-brand-text">
-                        CardioSignal <span>Studio</span>
-                    </div>
+        <>
+            <a className="skip-link" href="#main-content">Skip to content</a>
+            <header className="site-header">
+                <div className="shell header-inner">
+                    <Link to="/" className="wordmark" aria-label="CardioSignal Studio home">
+                        <span className="brand-mark"><Icon name="pulse" size={23} /></span>
+                        <span>CardioSignal<span className="wordmark-studio"> Studio</span></span>
+                    </Link>
+                    <nav className="site-nav" aria-label="Main navigation">
+                        {pages.map(({ to, label, end }) => (
+                            <NavLink key={to} to={to} end={end}>{label}</NavLink>
+                        ))}
+                    </nav>
+                    <a className="source-link" href={repositoryUrl} target="_blank" rel="noreferrer" aria-label="GitHub repository (opens in a new tab)">
+                        <Icon name="github" size={17} />
+                        <span>GitHub</span>
+                        <Icon name="external" size={14} />
+                    </a>
                 </div>
-
-                <nav className="sidebar-nav">
-                    <div className="sidebar-nav-label">Navigation</div>
-                    {navItems.map((item) => {
-                        const isActive = location.pathname === item.path;
-                        return (
-                            <Link
-                                key={item.path}
-                                to={item.path}
-                                className={`sidebar-link ${isActive ? "active" : ""}`}
-                            >
-                                <span className="sidebar-link-icon">{icons[item.icon]}</span>
-                                {item.label}
-                            </Link>
-                        );
-                    })}
-                </nav>
-
-                <div className="sidebar-footer">
-                    <p className="sidebar-footer-text">
-                        Version 1.0
-                    </p>
+            </header>
+            <main className="shell main-content" id="main-content" tabIndex={-1}>{children}</main>
+            <footer className="site-footer">
+                <div className="shell footer-inner">
+                    <span><Icon name="pulse" size={17} /> CardioSignal Studio</span>
+                    <span>Research prototype</span>
                 </div>
-            </aside>
-
-            {/* Main Content */}
-            <main className="main-content">
-                <div className="page-container">
-                    {children}
-                </div>
-            </main>
-        </div>
+            </footer>
+        </>
     );
 }

@@ -1,0 +1,15 @@
+.git/
+.env
+.env.*
+**/.env
+**/.env.*
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/*.log
+research/
+docs/
+backend/app/generated/
+backend/app/temp/
