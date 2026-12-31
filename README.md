@@ -29,8 +29,25 @@ The repository contains the data preparation code and trained inference checkpoi
 
 ## Approaches explored
 
-- **ECG.** Compared supervised segmentation with a frozen encoder, weighted cross-entropy plus Dice with encoder unfreezing, and progressive unfreezing. The deployed `2_2` model uses the weighted loss and a dilated 1D residual encoder. Separate experiments explored temporal contrastive pretraining, binary QRS detection, and rhythm classification. [Segmentation training](research/ecg/wave_segmentation/train_seg_2.py) · [Contrastive pretraining](research/ecg/wave_segmentation/trainer_ssl_tcl.py) · [ECG experiments](research/ecg)
-- **PCG.** Explored Whisper baselines, QuartzNet pretraining, and residual CNN classifiers. The deployed CNN v2 uses 80-bin log-Mel features, a multiscale CNN, and a temporal Transformer. It was pretrained with Barlow Twins, then fine-tuned in two stages using focal loss. CNN v2 reached **0.9784 AUROC** versus **0.9711** for CNN v1 on the reported 655-record evaluations. [PCG experiments](research/pcg) · [Pretraining](research/pcg/murmur_classification/cnn_v2/ssl_train.py) · [Fine-tuning](research/pcg/murmur_classification/cnn_v2/finetune_train.py)
+### ECG wave segmentation
+
+| Approach | What was explored |
+| --- | --- |
+| Frozen-encoder baseline | Train a segmentation head with cross-entropy while keeping the encoder frozen. [Baseline trainer](research/ecg/wave_segmentation/trainer_seg.py) |
+| Loss and unfreezing variants | Compare weighted cross-entropy plus Dice with warm-up unfreezing against a progressive layer-unfreezing schedule. [Variant 2 trainer](research/ecg/wave_segmentation/train_seg_2.py) · [Variant 3 trainer](research/ecg/wave_segmentation/train_seg_3.py) |
+| Separate ECG experiments | Explore temporal contrastive pretraining, binary QRS detection, and rhythm classification. [Pretraining](research/ecg/wave_segmentation/trainer_ssl_tcl.py) · [QRS detection](research/ecg/qrs_detection) · [Rhythm classification](research/ecg/rhythm_classification) |
+
+**Deployed model.** Variant `2_2` uses a dilated 1D residual encoder and a segmentation head trained with weighted cross-entropy plus Dice.
+
+### PCG murmur classification
+
+| Approach | What was explored |
+| --- | --- |
+| Whisper baselines | Adapt Whisper models to classify heart-sound recordings. [Whisper experiments](research/pcg/whisper_baselines) |
+| QuartzNet pretraining | Explore self-supervised learning for heart-sound representations. [QuartzNet experiments](research/pcg/quartznet_pretraining) |
+| Residual CNNs | Train classifiers on log-Mel spectrograms, from residual baselines through CNN v1 and CNN v2. [CNN experiments](research/pcg/murmur_classification) |
+
+**Deployed model.** CNN v2 combines 80-bin log-Mel features, a multiscale CNN, and a temporal Transformer. Barlow Twins pretraining was followed by two-stage fine-tuning with focal loss. The reported 655-record evaluations yielded **0.9784 AUROC** for CNN v2 and **0.9711 AUROC** for CNN v1. [Pretraining](research/pcg/murmur_classification/cnn_v2/ssl_train.py) · [Fine-tuning](research/pcg/murmur_classification/cnn_v2/finetune_train.py)
 
 ## Run with Docker Compose
 
