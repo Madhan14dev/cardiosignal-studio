@@ -1,0 +1,11 @@
+{
+  "total_processed": 89,
+  "abnormal_detected": 12,
+  "normal_detected": 77,
+  "overall_accuracy": 0.895,
+  "sensitivity": 0.850,
+  "specificity": 0.912,
+  "model_version": "v1.2.0-pcg",
+  "status": "Healthy",
+  "last_updated": "2026-05-19T10:00:00Z"
+}

@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-multipart
+
+torch
+numpy
+librosa
+scikit-learn
+
+matplotlib
+plotly
+
+soundfile
+pydantic
+
+python-dotenv
+webdataset

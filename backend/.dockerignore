@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+.venv
+.env
+*.tar
+*.wav
+app/generated/*
+app/temp/*
+.git
+.gitignore

@@ -1,0 +1,23 @@
+{
+  "total_processed": 145,
+  "overall_accuracy": 0.942,
+  "precision": 0.921,
+  "recall": 0.954,
+  "f1_score": 0.937,
+  "class_metrics": {
+    "P-wave": {
+      "detected_count": 1420,
+      "avg_confidence": 0.88
+    },
+    "QRS-complex": {
+      "detected_count": 1500,
+      "avg_confidence": 0.99
+    },
+    "T-wave": {
+      "detected_count": 1405,
+      "avg_confidence": 0.85
+    }
+  },
+  "status": "Healthy",
+  "last_updated": "2026-05-19T10:00:00Z"
+}
