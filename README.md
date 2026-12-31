@@ -50,17 +50,3 @@ Open [the Vite development server](http://localhost:5173). To check the API, req
 | [docs](docs) | [Architecture](docs/architecture.md) and [data requirements](docs/data-requirements.md) |
 
 The application uses the ECG segmentation variant `2_2` and the PCG CNN v2. To run an experiment, start in its own directory so its local `data`, `models`, and `utils` modules resolve correctly. Research training requires separate datasets and, for some scripts, separate checkpoints.
-
-## Publish to GitHub
-
-Create an empty GitHub repository named `cardiosignal-studio` and use the opening sentence of this README as its description. Replace `OWNER` with your GitHub user or organization. Review the staged files before committing.
-
-```sh
-git add .
-git diff --cached --stat
-git commit -m "Initial CardioSignal Studio publication"
-git remote add origin https://github.com/OWNER/cardiosignal-studio.git
-git push -u origin main
-```
-
-Before making the repository public, choose a project license and confirm the redistribution terms for the two bundled model checkpoints.
