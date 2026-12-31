@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import SignalPreview from "../components/SignalPreview";
+import { isWalkthrough } from "../demo/mode";
 
 const demos = [
     {
@@ -27,9 +28,11 @@ export default function Dashboard() {
             <section className="hero" aria-labelledby="hero-title">
                 <div className="hero-art" aria-hidden="true" />
                 <div className="hero-copy">
-                    <p className="eyebrow"><span className="status-dot" /> Applied machine learning</p>
+                    <p className="eyebrow"><span className="status-dot" /> {isWalkthrough ? "Project walkthrough" : "Applied machine learning"}</p>
                     <h1 id="hero-title">Explore ECG and <span>heart sounds.</span></h1>
-                    <p className="hero-description">Segment ECG waves and classify heart sounds in an interactive research demo. Use a built-in example or bring your own signal.</p>
+                    <p className="hero-description">{isWalkthrough
+                        ? "Explore precomputed ECG segmentation and heart-sound classification on two synthetic signals."
+                        : "Segment ECG waves and classify heart sounds in an interactive research demo. Use a built-in example or bring your own signal."}</p>
                     <div className="hero-actions">
                         <Link className="button button-mint" to="/ecg"><Icon name="pulse" size={18} /> Try ECG demo <Icon name="arrow" size={17} /></Link>
                         <Link className="button button-ghost-light" to="/pcg"><Icon name="audio" size={18} /> Try heart sounds</Link>
@@ -45,7 +48,7 @@ export default function Dashboard() {
                 <div className="section-heading">
                     <div>
                         <h2 id="demos-title">Interactive demos</h2>
-                        <p>Both studios include a sample you can run right away.</p>
+                        <p>{isWalkthrough ? "Listen to a sample and inspect the saved model results." : "Both studios include a sample you can run right away."}</p>
                     </div>
                 </div>
                 <div className="demo-grid">
@@ -53,7 +56,7 @@ export default function Dashboard() {
                         <Link key={kind} to={`/${kind}`} className={`demo-card theme-${kind}`}>
                             <div className="demo-card-header">
                                 <span className="tool-icon"><Icon name={icon} size={24} /></span>
-                                <span className="format-label">{format}</span>
+                                <span className="format-label">{isWalkthrough ? "Synthetic example" : format}</span>
                             </div>
                             <h3>{title}</h3>
                             <p>{description}</p>

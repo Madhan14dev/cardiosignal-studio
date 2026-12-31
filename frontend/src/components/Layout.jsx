@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Icon from "./Icon";
+import { isBrowserDemo, isWalkthrough } from "../demo/mode";
 
 const repositoryUrl = "https://github.com/Madhan14dev/cardiosignal-studio";
 const pages = [
@@ -18,7 +19,11 @@ export default function Layout({ children }) {
 
     return (
         <>
-            <a className="skip-link" href="#main-content">Skip to content</a>
+            <a className="skip-link" href="#main-content" onClick={(event) => {
+                if (!isWalkthrough && !isBrowserDemo) return;
+                event.preventDefault();
+                document.getElementById("main-content").focus();
+            }}>Skip to content</a>
             <header className="site-header">
                 <div className="shell header-inner">
                     <Link to="/" className="wordmark" aria-label="CardioSignal Studio home">

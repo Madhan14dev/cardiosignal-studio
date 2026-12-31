@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import SignalPreview from "./SignalPreview";
+import { isWalkthrough, loadSavedExample } from "../demo/mode";
 
 function AudioPreview({ file }) {
     const audioRef = useRef(null);
@@ -34,12 +35,13 @@ export default function AnalysisWorkspace({
         setResult(null);
         setError(null);
         try {
-            const output = await analyze(input);
+            const output = isWalkthrough ? await loadSavedExample(kind) : await analyze(input);
             if (!output) throw new Error("The analysis returned an empty response.");
             setResult(output);
         } catch (failure) {
             const detail = failure.response?.data?.detail;
-            setError(typeof detail === "string" ? detail : "Analysis failed. Check the file or try again.");
+            const fallback = isWalkthrough ? "The saved example could not be loaded." : "Analysis failed. Check the file or try again.";
+            setError(typeof detail === "string" ? detail : fallback);
         } finally {
             setLoading(false);
         }
@@ -77,19 +79,23 @@ export default function AnalysisWorkspace({
                     <div className="example-option">
                         <div>
                             <h3>Synthetic example</h3>
-                            <p>Run the model on a built-in sample.</p>
+                            <p>{isWalkthrough ? "View saved model output for the built-in sample." : "Run the model on a built-in sample."}</p>
                         </div>
                         <button className="button button-accent" type="button" onClick={runExample} disabled={loading}>
-                            <Icon name="play" size={16} /> Run example
+                            <Icon name="play" size={16} /> {isWalkthrough ? "View example result" : "Run example"}
                         </button>
                     </div>
-                    <div className="upload-divider"><span>or use your own file</span></div>
-                    <label className={`upload-zone${loading ? " upload-disabled" : ""}`}>
-                        <span className="upload-icon"><Icon name="upload" size={22} /></span>
-                        <span>Choose a file</span>
-                        <small>{format}</small>
-                        <input type="file" accept={accept} onChange={changeFile} disabled={loading} />
-                    </label>
+                    {!isWalkthrough && (
+                        <>
+                            <div className="upload-divider"><span>or use your own file</span></div>
+                            <label className={`upload-zone${loading ? " upload-disabled" : ""}`}>
+                                <span className="upload-icon"><Icon name="upload" size={22} /></span>
+                                <span>Choose a file</span>
+                                <small>{format}</small>
+                                <input type="file" accept={accept} onChange={changeFile} disabled={loading} />
+                            </label>
+                        </>
+                    )}
                     {file && (
                         <p className="file-selection">
                             <Icon name="check" size={16} />
@@ -108,19 +114,19 @@ export default function AnalysisWorkspace({
                 <section className="workspace-panel output-panel" aria-labelledby="result-title" aria-busy={loading}>
                     <div className="output-heading">
                         <h2 id="result-title">Analysis result</h2>
-                        {result && <span className="result-status"><Icon name="check" size={16} /> Complete</span>}
+                        {result && <span className="result-status"><Icon name="check" size={16} /> {isWalkthrough ? "Precomputed result" : "Complete"}</span>}
                     </div>
                     {loading && (
                         <div className="result-placeholder" role="status">
                             <span className="loader-spinner" aria-hidden="true" />
-                            <p>Running model inference…</p>
+                            <p>{isWalkthrough ? "Loading example result…" : "Running model inference…"}</p>
                         </div>
                     )}
                     {error && <p className="feedback-error" role="alert">{error}</p>}
                     {!result && !loading && !error && (
                         <div className="result-placeholder">
                             <div className="placeholder-trace"><SignalPreview kind={kind} /></div>
-                            <p>Run the example or analyze a file to see the model output.</p>
+                            <p>{isWalkthrough ? "Open the example to explore the precomputed model output." : "Run the example or analyze a file to see the model output."}</p>
                         </div>
                     )}
                     {result && children(result)}
