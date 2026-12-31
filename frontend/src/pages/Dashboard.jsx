@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import SignalPreview from "../components/SignalPreview";
-import { isWalkthrough } from "../demo/mode";
+import { isBrowserDemo, isWalkthrough } from "../demo/mode";
 
 const demos = [
     {
@@ -28,7 +28,7 @@ export default function Dashboard() {
             <section className="hero" aria-labelledby="hero-title">
                 <div className="hero-art" aria-hidden="true" />
                 <div className="hero-copy">
-                    <p className="eyebrow"><span className="status-dot" /> {isWalkthrough ? "Project walkthrough" : "Applied machine learning"}</p>
+                    <p className="eyebrow"><span className="status-dot" /> {isWalkthrough ? "Project walkthrough" : isBrowserDemo ? "Browser inference trial" : "Applied machine learning"}</p>
                     <h1 id="hero-title">Explore ECG and <span>heart sounds.</span></h1>
                     <p className="hero-description">{isWalkthrough
                         ? "Explore precomputed ECG segmentation and heart-sound classification on two synthetic signals."
@@ -49,6 +49,9 @@ export default function Dashboard() {
                     <div>
                         <h2 id="demos-title">Interactive demos</h2>
                         <p>{isWalkthrough ? "Listen to a sample and inspect the saved model results." : "Both studios include a sample you can run right away."}</p>
+                        {isWalkthrough && (
+                            <a className="demo-link" href={import.meta.env.BASE_URL + "onnx/"}>Try live browser inference <Icon name="external" size={15} /></a>
+                        )}
                     </div>
                 </div>
                 <div className="demo-grid">
@@ -56,7 +59,7 @@ export default function Dashboard() {
                         <Link key={kind} to={`/${kind}`} className={`demo-card theme-${kind}`}>
                             <div className="demo-card-header">
                                 <span className="tool-icon"><Icon name={icon} size={24} /></span>
-                                <span className="format-label">{isWalkthrough ? "Synthetic example" : format}</span>
+                                <span className="format-label">{isWalkthrough ? "Synthetic example" : isBrowserDemo && kind === "ecg" ? "NPY" : format}</span>
                             </div>
                             <h3>{title}</h3>
                             <p>{description}</p>

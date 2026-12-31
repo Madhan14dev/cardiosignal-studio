@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import SignalPreview from "./SignalPreview";
-import { isWalkthrough, loadSavedExample } from "../demo/mode";
+import { isBrowserDemo, isWalkthrough, loadSavedExample } from "../demo/mode";
 
 function AudioPreview({ file }) {
     const audioRef = useRef(null);
@@ -41,7 +41,7 @@ export default function AnalysisWorkspace({
         } catch (failure) {
             const detail = failure.response?.data?.detail;
             const fallback = isWalkthrough ? "The saved example could not be loaded." : "Analysis failed. Check the file or try again.";
-            setError(typeof detail === "string" ? detail : fallback);
+            setError(typeof detail === "string" ? detail : (isBrowserDemo && failure.message) || fallback);
         } finally {
             setLoading(false);
         }
@@ -71,6 +71,7 @@ export default function AnalysisWorkspace({
                 <span className="tool-icon"><Icon name={icon} size={26} /></span>
                 <h1>{title}</h1>
                 <p>{description}</p>
+                {isBrowserDemo && <p>Live ONNX inference runs on this device. The first run downloads the model.</p>}
             </header>
 
             <div className="workspace-grid">

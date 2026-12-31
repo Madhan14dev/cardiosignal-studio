@@ -2,6 +2,11 @@ import AnalysisWorkspace from "../components/AnalysisWorkspace";
 import ECGPlot from "../components/ECGPlot";
 import { segmentECG } from "../api/medicalApi";
 import { createECGExample } from "../demo/signals";
+import { isBrowserDemo } from "../demo/mode";
+
+const analyze = import.meta.env.MODE === "browser-demo"
+    ? async (file) => (await import("../demo/browserInference")).segmentInBrowser(file)
+    : segmentECG;
 
 const waveClasses = [
     { value: "P-wave", label: "P wave", color: "p-wave" },
@@ -29,8 +34,9 @@ export default function ECGPage() {
     return (
         <AnalysisWorkspace kind="ecg" title="ECG wave segmentation"
             description="Label the P wave, QRS complex, and T wave in a single-lead ECG."
-            format="NPY waveform or WebDataset TAR" accept=".npy,.tar" action="Segment ECG"
-            createExample={createECGExample} analyze={segmentECG}>
+            format={isBrowserDemo ? "NPY waveform · up to 50,000 samples" : "NPY waveform or WebDataset TAR"}
+            accept={isBrowserDemo ? ".npy" : ".npy,.tar"} action="Segment ECG"
+            createExample={createECGExample} analyze={analyze}>
             {(result) => <ECGResult result={result} />}
         </AnalysisWorkspace>
     );

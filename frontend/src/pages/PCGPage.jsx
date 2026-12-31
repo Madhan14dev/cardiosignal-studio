@@ -1,6 +1,11 @@
 import AnalysisWorkspace from "../components/AnalysisWorkspace";
 import { predictPCG } from "../api/medicalApi";
 import { createPCGExample } from "../demo/signals";
+import { isBrowserDemo } from "../demo/mode";
+
+const analyze = import.meta.env.MODE === "browser-demo"
+    ? async (file) => (await import("../demo/browserInference")).classifyInBrowser(file)
+    : predictPCG;
 
 function PCGResult({ result }) {
     const confidence = Number.isFinite(result.confidence) ? (result.confidence * 100).toFixed(1) + "%" : "Unavailable";
@@ -39,8 +44,9 @@ export default function PCGPage() {
     return (
         <AnalysisWorkspace kind="pcg" title="Heart-sound classification"
             description="Listen to a phonocardiogram recording and see the model’s normal and abnormal class scores."
-            format="WAV heart-sound recording" accept=".wav" action="Classify heart sound"
-            createExample={createPCGExample} analyze={predictPCG}>
+            format={isBrowserDemo ? "WAV recording · up to 60 seconds" : "WAV heart-sound recording"}
+            accept=".wav" action="Classify heart sound"
+            createExample={createPCGExample} analyze={analyze}>
             {(result) => <PCGResult result={result} />}
         </AnalysisWorkspace>
     );

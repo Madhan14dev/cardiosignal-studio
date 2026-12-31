@@ -55,6 +55,8 @@ ssl_checkpoints/
 *.pth
 *.ckpt
 *.onnx
+!/frontend/src/demo/models/ecg.onnx
+!/frontend/src/demo/models/pcg.onnx
 *.onnx.data
 *.safetensors
 !/backend/app/weights/ecg_model.pt

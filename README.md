@@ -4,6 +4,9 @@ A research web app that classifies heart sounds as normal or abnormal and highli
 
 CardioSignal Studio grew out of the Chest Auscultation Solution (CAS) research project. React and Vite provide the interface, and FastAPI and PyTorch handle inference.
 
+- [Live walkthrough](https://madhan14dev.github.io/cardiosignal-studio/) shows precomputed model results for the two synthetic examples.
+- [Browser inference trial](https://madhan14dev.github.io/cardiosignal-studio/onnx/) runs both models locally in your browser using ONNX Runtime Web. See [browser demo notes](docs/browser-demo.md) for input formats and model export.
+
 See the [live demo deployment guide](docs/deployment.md) to host the app and add the public URL to GitHub.
 
 ## Run with Docker Compose
