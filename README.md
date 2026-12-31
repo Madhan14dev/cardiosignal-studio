@@ -9,6 +9,29 @@ CardioSignal Studio grew out of the Chest Auscultation Solution (CAS) research p
 
 See the [live demo deployment guide](docs/deployment.md) to host the app and add the public URL to GitHub.
 
+## Trained model performance
+
+| Task | Model | Held-out results | Evaluation set |
+| --- | --- | --- | --- |
+| ECG wave segmentation | Temporal CNN, variant `2_2` | **81.06% mean IoU** across four classes. F1 was **85.67%** for P waves, **88.23%** for QRS complexes, and **86.92%** for T waves. | 1,792 padded windows scored out of 1,812 stored test windows |
+| PCG murmur classification | CNN v2 with a temporal Transformer | **0.9784 AUROC**, **90.52% F1**, **90.70% sensitivity**, **93.70% specificity**, and **92.20% balanced accuracy**. | 655 recordings, including 258 murmur-positive and 397 murmur-negative recordings |
+
+The archived ECG evaluator scored full batches and included padding as background. Scoring all 1,812 windows on their native 1,500-sample inputs yielded **75.96% mean IoU**. About 99% of the stored test windows came from QTDB. The PCG evaluator used a murmur probability threshold of 0.51. The demos choose the class with the higher score. [ECG evaluator](research/ecg/wave_segmentation/test_eva.py) · [PCG evaluator](research/pcg/murmur_classification/cnn_v2/test_evaluation.py)
+
+## Datasets
+
+| Task | Sources and labels | Training / validation / test |
+| --- | --- | --- |
+| ECG wave segmentation | QT Database (QTDB) and Lobachevsky University Database (LUDB). Recordings were split before windowing, then converted to 6-second single-lead windows at 250 Hz with masks for background, P waves, QRS complexes, and T waves. | 28,418 / 1,512 / 1,812 windows |
+| PCG murmur classification | 6,548 labeled recordings from CirCor, CMDS, BMD, PASCAL, Yasean, and a PhysioNet collection. The split was stratified by source and murmur label at the recording level. | 5,238 / 655 / 655 recordings |
+
+The repository contains the data preparation code and trained inference checkpoints. The training recordings and dataset manifests are kept separately, and the public demos use synthetic inputs. [Data requirements](docs/data-requirements.md) · [ECG data builder](research/ecg/wave_segmentation/data/final_seg_data.py) · [PCG manifest builder](research/pcg/murmur_classification/cnn_v2/data/data_pipeline.py)
+
+## Approaches explored
+
+- **ECG.** Compared supervised segmentation with a frozen encoder, weighted cross-entropy plus Dice with encoder unfreezing, and progressive unfreezing. The deployed `2_2` model uses the weighted loss and a dilated 1D residual encoder. Separate experiments explored temporal contrastive pretraining, binary QRS detection, and rhythm classification. [Segmentation training](research/ecg/wave_segmentation/train_seg_2.py) · [Contrastive pretraining](research/ecg/wave_segmentation/trainer_ssl_tcl.py) · [ECG experiments](research/ecg)
+- **PCG.** Explored Whisper baselines, QuartzNet pretraining, and residual CNN classifiers. The deployed CNN v2 uses 80-bin log-Mel features, a multiscale CNN, and a temporal Transformer. It was pretrained with Barlow Twins, then fine-tuned in two stages using focal loss. CNN v2 reached **0.9784 AUROC** versus **0.9711** for CNN v1 on the reported 655-record evaluations. [PCG experiments](research/pcg) · [Pretraining](research/pcg/murmur_classification/cnn_v2/ssl_train.py) · [Fine-tuning](research/pcg/murmur_classification/cnn_v2/finetune_train.py)
+
 ## Run with Docker Compose
 
 Run this command from the repository root.
